@@ -1,0 +1,255 @@
+{
+  "itinerari": [
+    {
+      "id": "cicerone_roma",
+      "nome": "Il Teatro della Parola: Architettura del Potere e Genesi dell’Eloquenza nella Roma di Cicerone",
+      "sottotitolo": "Un'indagine archeologica e letteraria nei santuari del consenso, dove la parola si fece legge e il silenzio del marmo divenne eco d'immortalità.",
+      "personaggio": {
+        "nome": "Marco Tullio Cicerone",
+        "anni": "106 a.C. - 43 a.C.",
+        "professione": "Scrittore/Oratore",
+        "nazionalita": "Italiana",
+        "biografia_breve": "Oratore e filosofo del periodo tardo-repubblicano, celebre per la difesa della libertas: le Catilininarie (63 a.C.), il De Re Publica (54-51 a.C.) e le Filippiche (44-43 a.C.)",
+        "immagine": "assets/personaggi/cicerone.jpg"
+        
+      },
+      "tema": "Roma Ciceroniana",
+      "categoria": "Arte e Cultura",
+      "durata_totale_ore": 6,
+      "difficolta": "facile",
+      "immagine_copertina": "https://www.latitudeslife.com/wp-content/uploads/Marco-Tullio-Cicerone-oratore.jpg",
+      "distanza_totale_km": 4,
+      "periodo_consigliato": "Primavera/Autunno (temperature miti)",
+      "stagione_migliore": ["marzo", "aprile", "maggio", "settembre", "ottobre"],
+      "descrizione": "Segui la trama dell'ordito repubblicano attraverso i luoghi più iconici della carriera di Cicerone. Ogni tappa corrisponde a un momento cruciale della sua oratoria, vissuto nel cuore del potere dove il grande filosofo ha trasformato la parola in legge e il destino di Roma in storia. Un'esperienza che unisce archeologia, retorica e impegno civile.",
+      "note_logistiche": "L'accesso al Carcere Mamertino e all'area del Foro Romano prevede il pagamento di un biglietto d'ingresso (verificare le agevolazioni e le prenotazioni obbligatorie).",
+      "accessibilita": "Tutte le tappe sono accessibili con mezzi pubblici. Per il Campidoglio e il Foro Romano, lo snodo principale è la fermata Colosseo (Metro B) o le numerose linee bus che convergono su Piazza Venezia.",
+      "costo_stimato": "Gratuito (eccetto ingresso Carcere Mamertino: 10€)",
+      "tappe": [
+        {
+          "numero": 1,
+          "poi_id": "carcere_mamertino",
+          "orario_consigliato": "11:30",
+          "momento_giornata": "tarda mattinata",
+          "durata_visita_min": 40,
+          "coordinate": [41.8929, 12.4842],
+          "nome": "Carcere Mamertino",
+          "descrizione_breve": "L'antico antro dove il potere romano esercitava la sua forza definitiva sui nemici dello Stato.",
+          "indicazioni_arrivo": "Scendere alla fermata della metro B/ metro C Colosseo e proseguire a piedi fino al Carcere Mamertino",
+          "esperienza_culturale": {
+            "oratoria": {
+              "opera": "Sentenza del Senato",
+              "stile": "Brevitas (Sintesi estrema)",
+              "carattere": "Lapidario, tragico, inappellabile",
+              "descrizione_retorica": "Al di fuori dell'ornamento retorico, Cicerone usa il tempo perfetto per indicare una fine definitiva. È il passaggio dalla parola oratoria all'atto esecutivo.",
+              "note_ascolto": "Ascoltare l'eco nel silenzio dell'ipogeo immaginando il peso della responsabilità consolare."
+            },
+            "musica": {
+      "url": "verdi_dies_irae.mp3",
+      "titolo": "Dies Irae (G. Verdi)",
+      "spotify_url": "https://open.spotify.com/intl-it/track/3By9jCy6b4dv5XnlhvIWwx",
+      "descrizione": "Il ritmo implacabile del giudizio universale per l'esecuzione dei congiurati."
+    },
+            "letteratura": {
+              "citazione": "Vixerunt",
+              "traduzione": "Hanno vissuto (Sono morti)",
+              "autore": "Marco Tullio Cicerone",
+              "contesto": "Annuncio al popolo della morte dei congiurati"
+            },
+            "atmosfera": {
+              "momento": "ombra ipogea",
+              "luce": "Oscurità interrotta da fasci artificiali",
+              "suoni_ambiente": [
+                "Gocciolio d'acqua",
+                "Silenzio claustrofobico",
+                "Voci soffuse"
+              ],
+              "emozione_target": "Gravità, ineluttabilità, rigore"
+            }
+          },
+          "storia": "In questo luogo vennero strangolati i complici di Catilina per ordine di Cicerone, atto che gli varrà il titolo di 'Pater Patriae' ma anche l'accusa di illegalità.",
+          "curiosita": "La tradizione cristiana lo identifica anche come luogo di prigionia dei Santi Pietro e Paolo.",
+          "metadata": {
+            "accessibilita": "Ingresso a pagamento (circa €10)",
+            "servizi": ["Video guida multimediale"]
+          }
+        },
+        {
+          "numero": 2,
+          "poi_id": "rostra_foro_romano",
+          "orario_consigliato": "14:30",
+          "momento_giornata": "primo pomeriggio",
+          "durata_visita_min": 50,
+          "coordinate": [41.8927, 12.4847],
+          "nome": "I Rostra (Foro Romano)",
+          "descrizione_breve": "Il pulpito dell'eloquenza politica, luogo del trionfo e del martirio del più grande oratore di Roma.",
+          "indicazioni_arrivo": "Ingresso dal Foro Romano (Via dei Fori Imperiali), situato ai piedi del Tempio della Concordia.",
+          "tempo_spostamento_da_tappa_precedente": {
+            "a_piedi": "2 min",
+            "distanza_km": 0.08
+          },
+          "musica": {
+      "url": "handel_sarabande.mp3",
+      "titolo": "Sarabande (G.F. Händel)",
+      "spotify_url": "https://open.spotify.com/intl-it/track/0FjnJPF8c6dDDHqmBWm48p",
+      "descrizione": "Una danza nobile e malinconica che riflette la solennità del potere oratorio."
+    },
+          "esperienza_culturale": {
+            "letteratura": {
+              "citazione": "O tempora, o mores!",
+              "traduzione": "O tempi, o costumi!",
+              "autore": "Marco Tullio Cicerone",
+              "opera": "In Catilinam I (citata nei discorsi pubblici)"
+            },
+            "atmosfera": {
+              "momento": "pieno sole",
+              "luce": "Brillante sui resti marmorei",
+              "suoni_ambiente": [
+                "Fruscio del vento tra le rovine",
+                "Passi dei visitatori sul basolato",
+                "Voci della città moderna in sottofondo"
+              ],
+              "emozione_target": "Passione politica, declino, memoria"
+            }
+          },
+          "storia": "Qui Cicerone pronunciò i suoi discorsi più celebri. Per ordine di Marco Antonio, la sua testa e le sue mani mozzate furono esposte proprio qui nel 43 a.C.",
+          "curiosita": "I rostri originali furono spostati da Cesare nella posizione attuale durante la sua ristrutturazione del Foro.",
+          "metadata": {
+            "accessibilita": "Biglietto Parco Archeologico Colosseo-Foro obbligatorio",
+            "servizi": ["Sito archeologico all'aperto"]
+          }
+        },
+        {
+          "numero": 3,
+          "poi_id": "tempio_giove_statore",
+          "orario_consigliato": "16:00",
+          "momento_giornata": "pomeriggio",
+          "durata_visita_min": 60,
+          "coordinate": [41.8931, 12.4821],
+          "nome": "Tempio di Giove Statore",
+          "descrizione_breve": "Il cuore sacro di Roma, dove l'oratoria di Cicerone si fece scudo della Repubblica contro la congiura.",
+          "indicazioni_arrivo": "Salita al Campidoglio da Piazza Venezia attraverso la Cordonata di Michelangelo. Il tempio si trovava nell'area dell'attuale Palazzo Caffarelli.",
+          "tempo_spostamento_da_tappa_precedente": {
+            "a_piedi": "21 min",
+            "distanza_km": 1.5
+          },
+          "esperienza_culturale": {
+            "oratoria": {
+              "opera": "Catilinariae (I orazione)",
+              "brano_completo": "In L. Catilinam oratio prima",
+              "oratore": "Marco Tullio Cicerone",
+              "anno_consegna": "63 a.C.",
+              "stile": "Sacerdotale, impetuoso, solenne",
+              "descrizione_retorica": "L'esordio rompe ogni convenzione: Cicerone non inizia con il consueto saluto, ma con un'esplosione di sdegno. La retorica si fa arma politica per isolare il nemico pubblico nel luogo più sacro dell'Urbe.",
+              "note_ascolto": "Leggere il testo immaginando la tensione tra le colonne del tempio e lo sguardo fisso di Cicerone su Catilina."
+            },
+            "musica": {
+      "url": "allegri_miserere.mp3",
+      "titolo": "Miserere (G. Allegri)",
+      "spotify_url": "https://open.spotify.com/intl-it/track/1yColXUkf6Dq4swYpsgJRQ",
+      "descrizione": "Voci celestiali per un'invocazione di protezione divina sulla città in pericolo."
+    },
+            "letteratura": {
+              "citazione": "Quousque tandem abutere, Catilina, patientia nostra?",
+              "traduzione": "Fino a quando dunque, Catilina, abuserai della nostra pazienza?",
+              "autore": "Marco Tullio Cicerone",
+              "opera": "Orationes In Catilinam"
+            },
+            "atmosfera": {
+              "momento": "pomeriggio",
+              "luce": "Nitida e zenitale che illumina i marmi del Campidoglio",
+              "suoni_ambiente": [
+                "Vento tra i colli",
+                "Eco dei passi sulla pietra",
+                "Silenzio solenne dell'area sacra"
+              ],
+              "emozione_target": "Autorità, tensione morale, giustizia"
+            }
+          },
+          "storia": "Qui Cicerone, in qualità di Console, sventò il colpo di stato di Catilina portando la prova del tradimento davanti al Senato.",
+          "curiosita": "Per motivi di sicurezza, Cicerone convocò il Senato qui e non nella Curia, circondando il tempio di cavalieri armati.",
+          "metadata": {
+            "accessibilita": "Gratuito (area esterna), Musei Capitolini a pagamento",
+            "servizi": ["Terrazza panoramica", "Caffetteria Musei Capitolini"]
+          }
+        },
+        {
+          "numero": 4,
+          "poi_id": "Largo_Argentina",
+          "orario_consigliato": "17:30",
+          "momento_giornata": "tramonto",
+          "durata_visita_min": 45,
+          "coordinate": [41.8949, 12.4768],
+          "nome": "Curia di Pompeo (Largo Argentina)",
+          "descrizione_breve": "L'epilogo cruento della tirannia e l'illusione ciceroniana del ritorno alla libertà.",
+          "indicazioni_arrivo": "A piedi dal Foro (15 min) percorrendo Via del Plebiscito verso Largo di Torre Argentina.",
+          "tempo_spostamento_da_tappa_precedente": {
+            "a_piedi": "5 min",
+            "distanza_km": 0.4
+          },
+          "musica": {
+      "url": "barber_adagio.mp3",
+      "titolo": "Adagio for Strings (S. Barber)",
+      "spotify_url": "https://open.spotify.com/intl-it/track/1CSaCKPIp2yCIDL3t7Fyau",
+      "descrizione": "Un pianto universale per la fine di un sogno di libertà."
+    },
+          "esperienza_culturale": {
+            "oratoria": {
+              "opera": "De Officiis",
+              "carattere": "Riflessivo, etico, filosofico",
+              "descrizione_retorica": "Dopo le Idi di Marzo, la scrittura di Cicerone si concentra sul dovere morale del cittadino di fronte alla crisi dello Stato.",
+              "note_ascolto": "Osservare le rovine al calare del sole riflettendo sul destino delle istituzioni."
+            },
+            "letteratura": {
+              "citazione": "In libertate mori quam servire praestat",
+              "traduzione": "È meglio morire in libertà che servire",
+              "autore": "Marco Tullio Cicerone",
+              "opera": "Philippicae"
+            },
+            "atmosfera": {
+              "momento": "tramonto",
+              "luce": "Ombre lunghe e tonalità violacee sui templi dell'area sacra",
+              "suoni_ambiente": [
+                "Traffico urbano circostante (contrasto moderno)",
+                "Vento serale"
+              ],
+              "emozione_target": "Nostalgia, dignità, tramonto di un'era"
+            }
+          },
+          "storia": "In questa Curia avvenne l'assassinio di Giulio Cesare. Cicerone vide in questo atto la rinascita della Repubblica, ignaro della guerra civile imminente.",
+          "curiosita": "L'esatto punto dell'assassinio è oggi segnato da una lastra di cemento posta in epoca augustea per condannare il luogo come 'locus sceleratus'.",
+          "metadata": {
+            "accessibilita": "Area Sacra visitabile dalla passerella (gratuito/pagamento secondo orari)",
+            "servizi": ["Colonia felina storica"]
+          }
+        }
+      ],
+      "mappa_percorso": {
+        "polyline_encoded": "esempio_encoded_string",
+        "colore_percorso": "#e74c3c",
+        "stile_linea": "dashed"
+      },
+      "consigli_pratici": [
+        "Portare borraccia (fontanelle romane lungo il percorso)",
+        "Scarpe comode obbligatorie (6.5 km a piedi)",
+        "Cappello e crema solare per mezzogiorno",
+        "Cuffie di buona qualità per l'ascolto delle orazioni",
+        "Prenotare in anticipo Carcere Mamertino e Foro Romano",
+        "Considerare pausa pranzo dopo Carcere Mamertino",
+        "Portare i testi latini per poterli leggere in contemporanea",
+        "Portare documenti di identità per l'ingresso al carcere mamertino e al foro romano"
+      ],
+      "migliore_periodo_anno": "Marzo-Maggio o Settembre-Ottobre (luce migliore, temperature miti)",
+      "sconsigliato": ["Piena estate (troppo caldo a mezzogiorno)", "Gennaio-Febbraio (alba troppo tarda)"],
+      "cosa_portare": [
+        "Smartphone con app mappe",
+        "Cuffie/auricolari",
+        "Bottiglia acqua",
+        "Cappello",
+        "Crema solare",
+        "Snack energetici",
+        "Power bank"
+      ]
+    }
+  ]
+}

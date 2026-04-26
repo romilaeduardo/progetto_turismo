@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passeggiate Romane - Itinerari Tematici</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+       
+        body {
+    font-family: 'Cinzel', serif; /* Font monumentale */
+    background: #f4ecd8; /* Colore Travertino */
+    color: #2c3e50;
+    overflow-x: hidden;
+    
+}
+
+    /* --- BOTTONE HERO MONUMENTALE --- */
+#startAdventureBtn {
+    background: #4e0b0b; /* Porpora Imperiale */
+    color: #c5a059;      /* Oro */
+    border: 2px solid #c5a059;
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding: 18px 45px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+#startAdventureBtn:hover {
+    background: #c5a059;
+    color: #4e0b0b;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(197, 160, 89, 0.3);
+}
+
+/* Effetto riga decorativa sopra e sotto tipica delle epigrafi */
+#startAdventureBtn::before,
+#startAdventureBtn::after {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 1px;
+    background: #c5a059;
+    left: 10%;
+}
+
+#startAdventureBtn::before { top: 5px; }
+#startAdventureBtn::after { bottom: 5px; }
+        /* === NAVIGATION BAR === */
+        #navbar {
+            background:#4e0b0b;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            border-bottom:3px solid #c5a059
+        }
+       
+        #navbar h1 {
+            font-size: 1.5em;
+            color: #c5a059;
+            text-transform:uppercase;
+        }
+       
+        #nav-buttons button {
+            background: rgba(231, 76, 60, 0.8);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+       
+        #nav-buttons button:hover {
+            background: #a63232;
+            transform: translateY(-2px);
+        }
+       
+        /* === VIEWS === */
+        .view {
+            display: none;
+        }
+       
+        .view.active {
+            display: block;
+        }
+       
+        /* === HOME VIEW (Selezione Itinerario) === */
+        #home-view {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+       
+        #home-view h2 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+       
+        #home-view .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+       
+        .itinerari-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+       
+        .itinerario-card {
+            background: white;
+            border-radius:0;
+            border:2px solid #c5a059;
+            overflow: hidden;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+       
+        .itinerario-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+       
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+       
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #a63232;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+       
+        .card-content {
+            padding: 25px;
+        }
+       
+        .card-content h3 {
+            color: #2c3e50;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+       
+        .card-subtitle {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+       
+        .card-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+       
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+       
+        .stat {
+            text-align: center;
+        }
+       
+        .stat-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #a63232;
+        }
+       
+        .stat-label {
+            font-size: 0.85em;
+            color: #7f8c8d;
+        }
+       
+        .card-button {
+            width: 100%;
+            padding: 12px;
+            background:#a63232;
+            color: white;
+            border: none;
+            border-radius: 0px;
+            font-size: 1em;
+            font-weight: bold;
+            text-transform:uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+       
+        .card-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+       
+        /* === ITINERARY VIEW === */
+        #itinerary-view {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+       
+        /* Timeline Sidebar */
+        #timeline-sidebar {
+            width: 280px;
+            background: #4e0b0b;
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 4px solid #c5a059;
+        }
+       
+        #timeline-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c5a059;
+            color: #c5a059;
+            text-transform: uppercase;
+        }
+       
+        #progress-bar {
+            background: rgba(255,255,255,0.1);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+       
+        #progress-fill {
+            background: #a63232;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+       
+        .timeline-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+       
+        .timeline-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+       
+        .timeline-item.completed {
+            border-left-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.1);
+        }
+       
+        .timeline-item.current {
+            border-left-color: #a63232;
+            background: rgba(231, 76, 60, 0.2);
+        }
+       
+        .timeline-item.upcoming {
+            border-left-color: #95a5a6;
+            opacity: 0.6;
+        }
+       
+        .timeline-icon {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+       
+        .timeline-time {
+            font-size: 0.85em;
+            color: #f39c12;
+            font-weight: bold;
+        }
+       
+        .timeline-name {
+            font-size: 1em;
+            margin-top: 5px;
+        }
+       
+        .timeline-duration {
+            font-size: 0.8em;
+            color: #bdc3c7;
+            margin-top: 3px;
+        }
+       
+        /* Main Content */
+        #itinerary-content {
+    display: flex;
+    flex-direction: column; /* Forza mappa sopra e dettagli sotto */
+    height: calc(100vh - 60px);
+}
+
+#map-container {
+    flex: 0 0 45%;
+}
+
+#itinerary-details {
+    flex: 1;
+    overflow-y: auto;
+    background: #fff;
+    border-top: 2px solid #a63232; /* Linea netta sotto la mappa */
+}
+
+#tappa-details {
+    padding: 20px;
+    background: white;
+    height: auto;
+    overflow-y: auto;
+}
+
+#tappa-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+       
+        #map {
+            width: 100%;
+            height: 100%;
+            z-index:1;
+        }
+       
+
+       
+        #tappa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+       
+        #tappa-numero {
+            font-size: 3em;
+            color: #a63232;
+            font-weight: bold;
+        }
+       
+        #tappa-nome {
+            flex: 1;
+            margin: 0 20px;
+        }
+       
+        #tappa-nome h2 {
+            color: #2c3e50;
+            font-size: 1.8em;
+        }
+       
+        #tappa-orario {
+            text-align: right;
+        }
+       
+        #tappa-orario .time {
+            font-size: 1.5em;
+            color: #a63232;
+            font-weight: bold;
+        }
+       
+        #tappa-orario .moment {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+       
+        /* Esperienza Culturale */
+        .esperienza-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #fdf8eb;
+            border-radius: 0;
+            border-left: 6px solid #a63232;
+        }
+       
+        .esperienza-section h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+       
+        /* Audio Player */
+        .music-player {
+    background: linear-gradient(135deg, #4e0b0b 0%, #7d1616 100%);
+    padding: 20px;
+    border: 1px solid #c5a059;
+    color: white;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.music-player h4 {
+    font-family: 'Cinzel', serif;
+    color: #c5a059;
+    margin-bottom: 10px;
+}
+
+.music-description {
+    font-size: 0.9em;
+    font-style: italic;
+    opacity: 0.8;
+    margin-top: 10px;
+}
+
+/* Stilizziamo minimamente il player nativo (varia da browser a browser) */
+audio {
+    width: 100%;
+    height: 35px;
+    filter: sepia(0.5) hue-rotate(-30deg); /* Lo rende un po' più "vintage" */
+}
+       
+        /* Citazione Letteraria */
+        .citazione-box {
+            background: #e9d1a3;
+            border-left: 4px solid #4e0b0b;
+            padding: 20px;
+            border-radius: 0;
+            margin: 20px 0;
+        }
+       
+        .citazione-text {
+            font-size: 1.1em;
+            font-style: italic;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 10px;
+        }
+       
+        .citazione-author {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+       
+        /* Atmosfera */
+        .atmosfera-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+       
+        .atmosfera-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+       
+        .atmosfera-item .icon {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+       
+        .atmosfera-item .label {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+       
+        .atmosfera-item .value {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+       
+        /* Navigation Buttons */
+        #tappa-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+       
+        .nav-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+       
+        .nav-btn.prev {
+            background: #95a5a6;
+            color: white;
+        }
+
+        /* BOX SUGGERIMENTO IA */
+.ia-suggestion-box {
+    /* Fondamentale: posizione relativa e display block lo tengono nel flusso */
+    position: relative;
+    display: block;
+    clear: both; /* Evita che si affianchi ad altri elementi */
+    
+    margin-top: 25px;
+    margin-bottom: 20px;
+    background: #fdf8eb;
+    border-left: 5px solid #a63232;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    
+    /* Impedisce al box di coprire i bottoni di navigazione */
+    z-index: 1; 
+}
+
+.ia-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+#tappa-ia-suggerimento {
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    font-size: 1.1em;
+    line-height: 1.5;
+    color: #333;
+    margin: 0;
+}
+       
+        .nav-btn.prev:hover {
+            background: #7f8c8d;
+        }
+       
+        .nav-btn.next {
+            background: #a63232;
+            color: white;
+        }
+       
+        .nav-btn.next:hover {
+            background: #c0392b;
+            transform: translateX(5px);
+        }
+       
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+       
+        /* Scrollbar */
+        #timeline-sidebar::-webkit-scrollbar,
+        #tappa-details::-webkit-scrollbar {
+            width: 8px;
+        }
+       
+        #timeline-sidebar::-webkit-scrollbar-track,
+        #tappa-details::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+       
+        #timeline-sidebar::-webkit-scrollbar-thumb,
+        #tappa-details::-webkit-scrollbar-thumb {
+            background: #c5a059;
+            border-radius: 0;
+        }
+       
+        /* Responsive */
+        @media (max-width: 768px) {
+            #itinerary-view {
+                height: calc(100vh - 60px); 
+            }
+           
+            #timeline-sidebar {
+                width: 100%;
+                height: 150px;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+           
+            .itinerari-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .sezione-biografia {
+    margin-top: 80px;
+    border-top: 3px double #c5a059; /* Linea oro doppia */
+    padding-top: 60px;
+    padding-bottom: 40px;
+}
+
+.bio-monumento {
+    background: #fdf8eb; /* Tono papiro/pergamena */
+    border: 1px solid #c5a059;
+    max-width: 900px;
+    margin: 0 auto;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.bio-header {
+    background: #4e0b0b; /* Porpora Imperiale */
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    color: #c5a059; /* Oro */
+}
+
+.bio-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #c5a059;
+    object-fit: cover;
+    background: white;
+    filter: sepia(0.3);
+}
+
+.bio-titolo h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8em;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.dates {
+    color: white;
+    font-family: 'Spectral', serif;
+    font-style: italic;
+    opacity: 0.8;
+    display: block;
+    margin-top: 5px;
+}
+
+.bio-content {
+    padding: 40px;
+    line-height: 1.8;
+    font-size: 1.15em;
+    color: #2c3e50;
+    font-family: 'Spectral', serif;
+}
+
+.bio-content p {
+    margin-bottom: 20px;
+}
+
+.bio-footer {
+    background: rgba(197, 160, 89, 0.1);
+    padding: 15px;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.9em;
+    color: #4e0b0b;
+    border-top: 1px solid rgba(197, 160, 89, 0.2);
+    font-weight: bold;
+}
+
+/* --- STILE SCHEDA HERO --- */
+.hero {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.hero-card {
+  min-height: 480px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #ffffff;
+  /* Sostituisci l'URL con la tua immagine preferita */
+  background: 
+    linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.85) 100%),
+    url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1996&auto=format&fit=crop') center/cover no-repeat;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  transition: transform 0.4s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-5px);
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #f1d3a7;
+  margin-bottom: 12px;
+}
+
+.hero-card h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin: 0 0 15px 0;
+  line-height: 1;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 25px;
+  max-width: 600px;
+}
+
+.meta-box {
+  background: rgba(255, 255, 250, 0.12);
+  backdrop-filter: blur(8px);
+  padding: 15px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.meta-box .k { font-size: 0.65rem; text-transform: uppercase; opacity: 0.8; }
+.meta-box .v { font-size: 1.1rem; font-weight: 700; margin-top: 4px; }
+
+
+/* Adattamento per cellulari */
+@media (max-width: 768px) {
+    .bio-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div id="navbar">
+        <h1>🏛️ Passeggiate Romane</h1>
+        <div id="nav-buttons">
+            <button onclick="showView('home')">Home</button>
+            <button id="back-to-itinerary-btn" onclick="showView('itinerary')" style="display:none;">Torna all'Itinerario</button>
+        </div>
+    </div>
+   
+    <section class="hero" id="heroSection">
+  <article class="hero-card">
+    <div class="eyebrow">Passeggiata Romana</div>
+    <h2 class="serif">Il Cuore della Roma Ciceroniana</h2>
+    <p style="max-width: 60ch; opacity: 0.9;">Esplora i segreti millenari della Città Eterna attraverso gli occhi del grande oratore repubblicano.</p>
+    
+    <div class="meta-grid">
+      <div class="meta-box"><div class="k">Tappe</div><div class="v">4</div></div>
+      <div class="meta-box"><div class="k">Tempo</div><div class="v">6 ore </div></div>
+      <div class="meta-box"><div class="k">Difficoltà</div><div class="v">Facile</div></div>
+    </div>
+
+    <div style="margin-top: 30px;">
+      <button class="btn btn-primary" id="startAdventureBtn" style="padding: 15px 35px;">Inizia il Viaggio</button>
+    </div>
+  </article>
+</section>
+
+    <!-- HOME VIEW: Selezione Itinerario -->
+    <div id="home-view" class="view active">
+        <h2>Itinerari Tematici</h2>
+        <p class="subtitle">Scopri Roma attraverso passeggiate culturali guidate da personaggi storici</p>
+       
+        <div id="itinerari-container" class="itinerari-grid">
+            <!-- Le card degli itinerari saranno generate dinamicamente -->
+        </div>
+        <div class="sezione-biografia">
+    <div class="bio-monumento">
+        <div class="bio-header">
+            <img src="https://www.museicapitolini.org/sites/default/files/storage/images/musei/musei_capitolini/percorsi/percorsi_per_sale/palazzo_nuovo/sala_dei_filosofi/ritratto_di_cicerone/10303-12-ita-IT/ritratto_di_cicerone.jpg" alt="Marco Tullio Cicerone" class="bio-img">
+            <div class="bio-titolo">
+                <h2>Marco Tullio Cicerone</h2>
+                <span class="dates">106 a.C. — 43 a.C.</span>
+            </div>
+        </div>
+        <div class="bio-content">
+            <p>Cicerone non nacque tra la nobiltà romana, ma conquistò il potere con la sola forza di una mente prodigiosa e di una lingua affilata come il gladio. Come homo novus, scalò il vertice delle istituzioni repubblicane, dedicando ogni respiro alla difesa della Res Publica contro l'ambizione sfrenata dei dittatori e il caos delle armi.
+
+Il suo capolavoro politico fu il consolato del 63 a.C., quando scoperchiò la congiura di Catilina. Con le sue celebri Catilinarie, eresse un muro di parole contro il tradimento, venendo acclamato Pater Patriae (Padre della Patria) per aver salvato Roma dal collasso interno.n un’epoca dominata da giganti militari come Cesare e Pompeo, Cicerone rimase l'unico a credere che la legge dovesse prevalere sulla forza bruta: "Cedant arma togae", che le armi lascino il posto alla toga.
+
+Anche quando l'ombra della tirannia si fece soffocante, non smise mai di lottare. La sua fiera opposizione a Marco Antonio, culminata nelle eroiche Filippiche, segnò il suo destino. Accettò la morte con la dignità di un martire civile, consapevole che, sebbene il suo corpo potesse essere abbattuto, la sua voce in difesa della libertà sarebbe rimasta eterna. Oggi Cicerone non è solo un busto di marmo, ma il simbolo immortale dell'intellettuale che non si piega di fronte al potere assoluto.</p>
+            <p>Attraverso questa guida, ti accompagnerà nei meandri del potere romano, svelandoti i segreti dei templi e delle basiliche che furono testimoni della nascita del diritto moderno e della difesa della Repubblica.</p>
+        </div>
+        <div class="bio-footer">
+            <span>"Cedant arma togae" — Che le armi lascino il posto alla toga</span>
+        </div>
+    </div>
+</div>
+    </div>
+   
+    <!-- ITINERARY VIEW: Visualizzazione Percorso -->
+    <div id="itinerary-view" class="view">
+        <!-- Timeline Sidebar -->
+        <div id="timeline-sidebar">
+            <div id="timeline-title">Timeline Itinerario</div>
+            <div id="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+            <div id="timeline-items">
+                <!-- Timeline items generati dinamicamente -->
+            </div>
+        </div>
+       
+        <!-- Main Content -->
+        <div id="itinerary-content">
+    <div id="map-container">
+        <div id="map"></div>
+    </div>
+    
+    <div id="itinerary-details">
+        <div id="tappa-details">
+            <div id="tappa-header">
+                <div id="tappa-numero"></div>
+                <div id="tappa-nome">
+                    <h2></h2>
+                    <p class="descrizione-breve"></p>
+                </div>
+                <div id="tappa-orario">
+                    <div class="time"></div>
+                    <div class="moment"></div>
+                </div>
+            </div>
+
+            <div id="musica-tappa-container" class="music-player" style="display:none;">
+    <h4 id="musica-titolo"></h4>
+    <audio id="audio-player" controls>
+        <source src="" type="audio/mpeg">
+        Il tuo browser non supporta l'audio.
+    </audio>
+    <p id="musica-desc" class="music-description"></p>
+</div>
+            <div id="tappa-content"></div>
+            
+            <div id="tappa-navigation">
+                <button class="nav-btn prev" onclick="previousTappa()">← Precedente</button>
+                <button class="nav-btn next" onclick="nextTappa()">Successiva →</button>
+            </div>
+        </div>
+    </div>
+</div>
+    
+    <div class="atmosfera-grid" id="atmosfera-container"></div>
+
+
+</div>
+           
+            <!-- Dettagli Tappa -->
+            
+        </div>
+    </div>
+   
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // ========================================
+        // VARIABILI GLOBALI
+        // ========================================
+        let itinerariData = null;
+        let currentItinerario = null;
+        let currentTappaIndex = 0;
+        let map = null;
+        let markers = [];
+        let routeLine = null;
+       
+       // Gestione del passaggio da Intro a Mappa
+document.getElementById('startAdventureBtn').onclick = function() {
+  const hero = document.getElementById('heroSection');
+  const app = document.getElementById('appShell');
+
+  // Effetto dissolvenza (opzionale)
+  hero.style.opacity = '0';
+  hero.style.transition = 'opacity 0.5s ease';
+
+  setTimeout(() => {
+    hero.style.display = 'none'; // Nasconde l'intro
+    app.style.display = 'grid';  // Mostra l'app (usa 'block' se non hai un layout grid)
+    
+    // Se usi Leaflet, è fondamentale rinfrescare la mappa dopo averla mostrata!
+    if (typeof map !== 'undefined' && map !== null) {
+      map.invalidateSize(); 
+    }
+  }, 500);
+};
+        // Icone momenti della giornata
+        const momentIcons = {
+            'alba': '🌅',
+            'mattino': '☀️',
+            'mezzogiorno': '🌞',
+            'pomeriggio': '🌤️',
+            'tramonto': '🌆',
+            'sera': '🌃'
+        };
+       
+        // ========================================
+        // INIZIALIZZAZIONE
+        // ========================================
+        async function init() {
+            console.log('🚀 Inizializzazione Passeggiate Romane...');
+            await loadItinerariData();
+            renderItinerariCards();
+        }
+       
+        // ========================================
+        // CARICAMENTO DATI
+        // ========================================
+        async function loadItinerariData() {
+            try {
+                const response = await fetch('data.json');
+                if (!response.ok) throw new Error('File non trovato');
+               
+                const data = await response.json();
+                itinerariData = data.itinerari;
+                console.log(`✅ Caricati ${itinerariData.length} itinerari`);
+            } catch (error) {
+                console.error('❌ Errore caricamento:', error);
+                // Fallback: usa dati embedded
+                itinerariData = getEmbeddedItinerari();
+            }
+        }
+       
+        function getEmbeddedItinerari() {
+            return [
+                {
+                    "id": "cicerone_roma",
+                    "nome": "Il Teatro della Parola",
+                    "sottotitolo": "Architettura del Potere e Genesi dell’Eloquenza nella Roma di Cicerone",
+                    "descrizione": "Un'indagine archeologica e letteraria nei santuari del consenso, dove la parola si fece legge.",
+                    "personaggio": {
+                        "nome": "Marco Tullio Cicerone",
+                        "anni": "106 a.C. - 43 a.C.",
+                        "professione": "Oratore e Filosofo",
+                        "biografia_breve": "Il più grande oratore romano, difensore della Repubblica e della libertà di parola.",
+                        "immagine": "https://thumbs.dreamstime.com/b/marble-roman-statue-cicero-cicerone-cicero-cicerone-statue-rome-118918856.jpg"
+                    },
+                    "tema": "Roma Ciceroniana",
+                    "durata_totale_ore": 6,
+                    "distanza_totale_km": 3.5,
+                    "tappe": [
+                        {
+                            "numero": 1,
+                            "poi_id": "carcere_mamertino",
+                            "nome": "Carcere Mamertino",
+                            "orario_consigliato": "11:30",
+                            "momento_giornata": "mattino",
+                            "durata_visita_min": 45,
+                            "coordinate": [41.8929, 12.4842],
+                            "descrizione_breve": "L'antico antro dove il potere romano esercitava la sua forza definitiva.",
+                            "storia": "Anticamente noto come Tullianum, qui Cicerone fece giustiziare i complici di Catilina.",
+                            "curiosita": "Si dice che Cicerone, dopo l'esecuzione, annunciò la morte con una sola parola: 'Vixerunt'.",
+                            "suggerimento_ia": "Leggi in silenzio i nomi incisi sulle lapidi all'ingresso e rifletti su come la parola di Cicerone avesse il potere di condannare un uomo all'oblio eterno.",
+                            "musica": {
+      "url": "verdi_dies_irae.mp3",
+      "titolo": "Dies Irae (G. Verdi)",
+      "spotify_url": "https://open.spotify.com/intl-it/track/3By9jCy6b4dv5XnlhvIWwx",
+      "descrizione": "Il ritmo implacabile del giudizio universale per l'esecuzione dei congiurati."
+    },
+                            "esperienza_culturale": {
+                                "letteratura": {
+                                    "citazione": "Vixerunt",
+                                    "traduzione": "Hanno vissuto (sono morti)",
+                                    "autore": "M.T. Cicerone",
+                                    "contesto": "Annuncio al popolo romano della fine dei congiurati."
+                                },
+                                "atmosfera": { 
+                            "luce": "Oscurità interrotta da fasci artificiali",
+                            "momento": "Tarda mattinata", 
+                            "suoni": "Gocciolio d'acqua, Silenzio claustrofobico, Voci soffuse" ,"emozione_target": "Gravità, ineluttabilità, rigore"
+                        }
+                    } // Chiude 'esperienza_culturale'
+                },
+                        {
+                            "numero": 2,
+                            "poi_id": "rostra_foro_romano",
+                            "nome": "Foro Romano",
+                            "orario_consigliato": "14:30",
+                            "momento_giornata": "pomeriggio",
+                            "durata_visita_min": 60,
+                            "coordinate": [41.8927, 12.4847],
+                            "descrizione_breve": "Il pulpito dell'eloquenza politica, luogo del trionfo e del martirio.",
+                            "storia": "Le tribune ornate con i rostri delle navi catturate. Da qui Cicerone arringava le folle.",
+                            "curiosita": "Dopo la sua morte, la testa e le mani di Cicerone furono esposte proprio qui per ordine di Antonio.",
+                            "suggerimento_ia":  "Ascolta il riverbero della tua stessa voce mentre pronunci un segreto e immagina che ogni pietra intorno a te sia un testimone muto pronto a tramandarlo.",
+                            "musica": {
+      "url": "handel_sarabande.mp3",
+      "titolo": "Sarabande (G.F. Händel)",
+      "spotify_url": "https://open.spotify.com/intl-it/track/0FjnJPF8c6dDDHqmBWm48p",
+      "descrizione": "Una danza nobile e malinconica che riflette la solennità del potere oratorio."
+    },
+                            "esperienza_culturale": {
+                                "letteratura": {
+                                    "citazione": "O tempora, o mores!",
+                                    "traduzione": "O tempi, o costumi!",
+                                    "autore": "M.T. Cicerone",
+                                    "contesto": "Prima Catilinaria"
+                                },
+            
+                                "atmosfera": { "luce":"Brillante sui resti marmorei","momento":"Pomeriggio", "suoni":"Fruscio del vento tra le rovine, Passi dei visitatori sul basolato, Voci della città moderna in sottofondo","emozione_target": "Passione politica, declino, memoria" }
+                            }
+                        },
+                        {
+                            "numero": 3,
+                            "poi_id": "tempio_giove_statore",
+                            "nome": "Tempio di Giove Statore",
+                            "orario_consigliato": "16:00",
+                            "momento_giornata": "pomeriggio",
+                            "durata_visita_min": 30,
+                            "coordinate": [41.8931, 12.4821],
+                            "descrizione_breve": "Il cuore sacro dove l'oratoria si fece scudo della Repubblica.",
+                            "storia": "In questo tempio, non in Curia, Cicerone convocò il Senato per accusare Catilina in sua presenza.",
+                            "curiosita": "Giove 'Statore' significa colui che ferma la fuga, invocato per restare saldi nel pericolo.",
+                            "suggerimento_ia": "Ascolta il silenzio che sale dal Palatino e cerca di avvertire quella tensione invisibile che precede ogni grande tempesta della storia.",
+                            "musica": {
+      "url": "allegri_miserere.mp3",
+      "titolo": "Miserere (G. Allegri)",
+      "spotify_url": "https://open.spotify.com/intl-it/track/1yColXUkf6Dq4swYpsgJRQ",
+      "descrizione": "Voci celestiali per un'invocazione di protezione divina sulla città in pericolo."
+    },
+                            "esperienza_culturale": {
+                                "letteratura": {
+                                    "citazione": "Quousque tandem abutere, Catilina, patientia nostra?",
+                                    "traduzione": "Fino a quando dunque, Catilina, abuserai della nostra pazienza?",
+                                    "autore": "M.T. Cicerone"
+                                },
+                                "atmosfera": { "luce":"Nitida e zenitale che illumina i marmi del Campidoglio","momento":"Pomeriggio", "suoni":"Vento tra i colli, Eco dei passi sulla pietra, Silenzio solenne dell'area sacra","emozione_target": "Autorità, tensione morale, giustizia" }
+                            }
+                        },
+                        {
+                            "numero": 4,
+                            "poi_id": "Largo_Argentina",
+                            "nome": "Largo Argentina",
+                            "orario_consigliato": "17:30",
+                            "momento_giornata": "tramonto",
+                            "durata_visita_min": 40,
+                            "coordinate": [41.8949, 12.4768],
+                            "descrizione_breve": "L'epilogo cruento della tirannia e l'illusione della libertà.",
+                            "storia": "Luogo dell'assassinio di Giulio Cesare. Cicerone, pur non partecipando, assistette al crollo del suo ideale politico.",
+                            "curiosita": "Oggi l'area è un famoso rifugio felino tra i resti dei templi dell'Area Sacra.",
+                            "suggerimento_ia": "Osserva il contrasto tra il traffico frenetico e il silenzio millenario di queste pietre e leggi nell'ombra dei templi il punto esatto in cui il destino di Cesare e quello della Repubblica si sono spezzati per sempre.",
+                            "musica": {
+      "url": "barber_adagio.mp3",
+      "titolo": "Adagio for Strings (S. Barber)",
+        "spotify_url": "https://open.spotify.com/intl-it/track/1CSaCKPIp2yCIDL3t7Fyau",
+
+      "descrizione": "Un pianto universale per la fine di un sogno di libertà."
+    },
+                            "esperienza_culturale": {
+                                "letteratura": {
+                                    "citazione": "In libertate mori quam servire praestat",
+                                    "traduzione": "È meglio morire in libertà che servire",
+                                    "autore": "M.T. Cicerone"
+                                },
+                                "atmosfera": { "luce":"Ombre lunghe e tonalità violacee sui templi dell'area sacra","momento":"Tramonto", "suoni":"Traffico urbano circostante","emozione_target": "Nostalgia, dignità, tramonto di un'era" },
+                                
+                            }
+                        }
+                    ]
+                }
+            ];
+        }
+       
+       
+        // ========================================
+        // RENDERING HOME
+        // ========================================
+        function renderItinerariCards() {
+            const container = document.getElementById('itinerari-container');
+            container.innerHTML = '';
+           
+            itinerariData.forEach(itinerario => {
+                const card = document.createElement('div');
+                card.className = 'itinerario-card';
+                card.onclick = () => startItinerario(itinerario.id);
+               
+                card.innerHTML = `
+<div class="card-image" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://www.walksinsiderome.com/_next/image/?url=https%3A%2F%2Fwww.walksinsiderome.com%2Fuploads%2F2023%2F09%2FUntitled-design-22.png&w=1920&q=75')">                        <div class="card-badge">${itinerario.tema || 'Culturale'}</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>${itinerario.nome}</h3>
+                       
+                        <p class="card-subtitle">${itinerario.sottotitolo || ''}</p>
+                        <p class="card-description">${itinerario.descrizione}</p>
+                       
+                        <div class="card-stats">
+                            <div class="stat">
+                                <div class="stat-value">⏱️ ${itinerario.durata_totale_ore}h</div>
+                                <div class="stat-label">Durata</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">📍 ${itinerario.tappe.length}</div>
+                                <div class="stat-label">Tappe</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">🚶 ${itinerario.distanza_totale_km}km</div>
+                                <div class="stat-label">Distanza</div>
+                            </div>
+                        </div>
+                       
+                        <button class="card-button">Inizia Passeggiata →</button>
+                    </div>
+                `;
+               
+                container.appendChild(card);
+            });
+        }
+       
+        // ========================================
+        // START ITINERARIO
+        // ========================================
+        function startItinerario(itinerarioId) {
+            currentItinerario = itinerariData.find(it => it.id === itinerarioId);
+            if (!currentItinerario) return;
+           
+            currentTappaIndex = 0;
+           
+            showView('itinerary');
+            initMap();
+            renderTimeline();
+            loadTappa(0);
+        }
+       
+        // ========================================
+        // GESTIONE VIEWS
+        // ========================================
+        function showView(viewName) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(`${viewName}-view`).classList.add('active');
+           
+            const backBtn = document.getElementById('back-to-itinerary-btn');
+            backBtn.style.display = viewName === 'itinerary' ? 'inline-block' : 'none';
+        }
+       
+        // ========================================
+        // MAPPA
+        // ========================================
+        function initMap() {
+            if (map) map.remove();
+           
+            map = L.map('map').setView([41.9028, 12.4964], 13);
+           
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap'
+            }).addTo(map);
+           
+            drawRoute();
+            addMarkers();
+        }
+       
+        function drawRoute() {
+            const coordinates = currentItinerario.tappe.map(t => t.coordinate);
+           
+            if (routeLine) map.removeLayer(routeLine);
+           
+            routeLine = L.polyline(coordinates, {
+                color: '#a63232',
+                weight: 4,
+                opacity: 0.7,
+                dashArray: '10, 10',
+                lineJoin: 'round'
+            }).addTo(map);
+           
+            map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
+        }
+       
+        function addMarkers() {
+            markers.forEach(m => map.removeLayer(m));
+            markers = [];
+           
+            currentItinerario.tappe.forEach((tappa, index) => {
+                const icon = momentIcons[tappa.momento_giornata] || '📍';
+               
+                const marker = L.marker(tappa.coordinate, {
+                    icon: L.divIcon({
+                        html: `<div style="font-size: 2em;">${icon}</div>`,
+                        className: 'custom-marker',
+                        iconSize: [40, 40]
+                    })
+                }).addTo(map);
+               
+                marker.bindPopup(`<b>Tappa ${tappa.numero}</b><br>${tappa.nome}`);
+                marker.on('click', () => loadTappa(index));
+               
+                markers.push(marker);
+            });
+        }
+       
+        // ========================================
+        // TIMELINE
+        // ========================================
+        function renderTimeline() {
+            const container = document.getElementById('timeline-items');
+            container.innerHTML = '';
+           
+            currentItinerario.tappe.forEach((tappa, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+               
+                if (index < currentTappaIndex) item.classList.add('completed');
+                else if (index === currentTappaIndex) item.classList.add('current');
+                else item.classList.add('upcoming');
+               
+                item.onclick = () => loadTappa(index);
+               
+                item.innerHTML = `
+                    <div class="timeline-icon">${momentIcons[tappa.momento_giornata]}</div>
+                    <div class="timeline-time">${tappa.orario_consigliato}</div>
+                    <div class="timeline-name">${tappa.nome}</div>
+                    <div class="timeline-duration">${tappa.durata_visita_min} min</div>
+                `;
+               
+                container.appendChild(item);
+            });
+           
+            updateProgress();
+        }
+       
+        function updateProgress() {
+            const progress = ((currentTappaIndex + 1) / currentItinerario.tappe.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+        }
+       
+        // ========================================
+        // CARICA TAPPA
+        // ========================================
+        function loadTappa(index) {
+            currentTappaIndex = index;
+            const tappa = currentItinerario.tappe[index];
+            
+            // Aggiorna testi base
+            document.getElementById('tappa-numero').textContent = tappa.numero;
+            document.querySelector('#tappa-nome h2').textContent = tappa.nome;
+            document.querySelector('.descrizione-breve').textContent = tappa.descrizione_breve || '';
+            document.querySelector('#tappa-orario .time').textContent = tappa.orario_consigliato;
+            document.querySelector('#tappa-orario .moment').textContent = tappa.momento_giornata;
+
+            // Aggiorna Audio
+            const containerMusica = document.getElementById('musica-tappa-container');
+            const player = document.getElementById('audio-player');
+            const spotifyBtn = document.getElementById('spotify-link');
+            if (tappa.musica && tappa.musica.url) {
+                document.getElementById('musica-titolo').textContent = "🔊 " + tappa.musica.titolo;
+                document.getElementById('musica-desc').textContent = tappa.musica.descrizione;
+                player.src = tappa.musica.url;
+                containerMusica.style.display = 'block';
+                player.load();
+            } else {
+                containerMusica.style.display = 'none';
+                player.pause();
+            }
+
+            renderTappaContent(tappa);
+            renderTimeline();
+            
+            setTimeout(() => { map.invalidateSize(); }, 100);
+            map.setView(tappa.coordinate, 16, { animate: true });
+            markers[index].openPopup();
+            
+            document.querySelector('.nav-btn.prev').disabled = index === 0;
+            document.querySelector('.nav-btn.next').disabled = index === currentItinerario.tappe.length - 1;
+        }
+       
+        function renderTappaContent(tappa) {
+    const container = document.getElementById('tappa-content');
+    container.innerHTML = ''; // Svuota tutto prima di iniziare
+    
+    function renderTappaContent(tappa) {
+            const container = document.getElementById('tappa-content');
+            container.innerHTML = ''; 
+
+            // Sezione Storia
+            if (tappa.storia || tappa.curiosita) {
+                const storiaSec = document.createElement('div');
+                storiaSec.className = 'esperienza-section';
+                storiaSec.innerHTML = `
+                    <h3>📜 Storia e Curiosità</h3>
+                    <p>${tappa.storia || ''}</p>
+                    ${tappa.curiosita ? `<p><strong>Curiosità:</strong> ${tappa.curiosita}</p>` : ''}
+                `;
+                container.appendChild(storiaSec);
+            }
+
+            // Sezione Oratoria/Letteratura
+            if (tappa.esperienza_culturale && tappa.esperienza_culturale.letteratura) {
+                const lit = tappa.esperienza_culturale.letteratura;
+                const litDiv = document.createElement('div');
+                litDiv.className = 'citazione-box';
+                litDiv.innerHTML = `
+                    <div class="citazione-text">"${lit.citazione}"</div>
+                    <div class="citazione-author">— ${lit.autore}</div>
+                `;
+                container.appendChild(litDiv);
+            }
+
+            // Box IA
+            if (tappa.suggerimento_ia) {
+                const iaDiv = document.createElement('div');
+                iaDiv.className = 'ia-suggestion-box';
+                iaDiv.innerHTML = `
+                    <div class="ia-header"><span class="ia-icon">🤖✨</span><h4 class="ia-title">Consiglio IA</h4></div>
+                    <p>${tappa.suggerimento_ia}</p>
+                `;
+                container.appendChild(iaDiv);
+            }
+        }
+    // 1. Inserisci Storia e Curiosità
+    if (tappa.storia || tappa.curiosita) {
+        const storiaSec = document.createElement('div');
+        storiaSec.className = 'esperienza-section';
+        storiaSec.innerHTML = `
+            <h3>📜 Storia e Curiosità</h3>
+            <p>${tappa.storia || ''}</p>
+        `;
+        container.appendChild(storiaSec);
+    }
+
+    // ... (altri blocchi come Oratoria o Letteratura) ...
+
+    // 2. Inserisci il box IA per ULTIMO
+    if (tappa.suggerimento_ia) {
+        const iaDiv = document.createElement('div');
+        iaDiv.className = 'ia-suggestion-box';
+        iaDiv.innerHTML = `
+            <div class="ia-header">
+                <span class="ia-icon">🤖✨</span>
+                <h4 class="ia-title" style="margin:0; font-family:'Cinzel';">Consiglio IA</h4>
+            </div>
+            <p id="tappa-ia-suggerimento">${tappa.suggerimento_ia}</p>
+        `;
+        // Usando appendChild, viene messo sotto a tutto il resto
+        container.appendChild(iaDiv);
+    }
+            // Storia e Curiosità
+            if (tappa.storia || tappa.curiosita) {
+                const storiaSec = document.createElement('div');
+                storiaSec.className = 'esperienza-section';
+                storiaSec.innerHTML = `
+                    <h3>📜 Storia e Curiosità</h3>
+                    ${tappa.storia ? `<p><strong>Storia:</strong> ${tappa.storia}</p>` : ''}
+                    ${tappa.curiosita ? `<p><strong>Curiosità:</strong> ${tappa.curiosita}</p>` : ''}
+                `;
+                container.appendChild(storiaSec);
+            }
+           
+            // Esperienza Culturale
+            if (tappa.esperienza_culturale) {
+                const exp = tappa.esperienza_culturale;
+
+
+                // 1. Oratoria
+                if (exp.oratoria) {
+                    const oratoriaDiv = document.createElement('div');
+                    oratoriaDiv.className = 'music-player';
+                    oratoriaDiv.innerHTML = `
+                        <h4>🏛️ ${exp.oratoria.opera || 'Orazione'}</h4>
+                        <div class="music-description">
+                            <strong>Stile:</strong> ${exp.oratoria.stile}<br>
+                            <strong>Carattere:</strong> ${exp.oratoria.carattere}<br><br>
+                            ${exp.oratoria.descrizione_retorica || ''}
+                        </div>
+                        <p style="margin-top:10px; font-size:0.9em; color:#eee;">
+                            <em>🎧 Note: ${exp.oratoria.note_ascolto || ''}</em>
+                        </p>
+                    `;
+                    container.appendChild(oratoriaDiv);
+                }
+
+
+                // 2. Letteratura
+                if (exp.letteratura) {
+                    const litDiv = document.createElement('div');
+                    litDiv.className = 'citazione-box';
+                    litDiv.innerHTML = `
+                        <div class="citazione-text">"${exp.letteratura.citazione}"</div>
+                        <div class="citazione-author">
+                            — ${exp.letteratura.autore}
+                            ${exp.letteratura.traduzione ? `<br><small>(${exp.letteratura.traduzione})</small>` : ''}
+                        </div>
+                        <div style="text-align:right; font-size:0.8em; margin-top:5px;">
+                            <em>Contesto: ${exp.letteratura.contesto || exp.letteratura.opera || ''}</em>
+                        </div>
+                    `;
+                    container.appendChild(litDiv);
+                }
+
+
+                // 3. Atmosfera
+                if (exp.atmosfera) {
+                    const atmDiv = document.createElement('div');
+                    atmDiv.className = 'esperienza-section';
+                    atmDiv.innerHTML = `
+                        <h3>🌤️ Atmosfera del Luogo</h3>
+                        <div class="atmosfera-grid">
+                            <div class="atmosfera-item"><div class="icon">💡</div><div class="label">Luce</div><div class="value">${exp.atmosfera.luce || 'N/A'}</div></div>
+                            <div class="atmosfera-item"><div class="icon">🕒</div><div class="label">Momento</div><div class="value">${exp.atmosfera.momento || 'N/A'}</div></div>
+                            <div class="atmosfera-item"><div class="icon">😌</div><div class="label">Emozione</div><div class="value">${exp.atmosfera.emozione_target || 'N/A'}</div></div>
+                        </div>
+                    `;
+                    container.appendChild(atmDiv);
+                }
+
+
+                // 4. Arte Visiva
+                if (exp.arte_visiva) {
+                    const arteDiv = document.createElement('div');
+                    arteDiv.style = "margin-top:20px; padding:15px; background:#f9f9f9; border-left:4px solid #a63232; border-radius:8px;";
+                    arteDiv.innerHTML = `
+                        <h4>🎨 Architettura e Stile</h4>
+                        <p><strong>${exp.arte_visiva.stile_architettonico}:</strong> ${exp.arte_visiva.descrizione}</p>
+                        <small><strong>Materiali:</strong> ${Array.isArray(exp.arte_visiva.materiali) ? exp.arte_visiva.materiali.join(', ') : 'N/A'}</small>
+                    `;
+                    container.appendChild(arteDiv);
+                }
+            }
+        } // <--- QUESTA CHIUSURA È FONDAMENTALE
+
+
+        // ========================================
+        // NAVIGAZIONE TAPPE
+        // ========================================
+        function previousTappa() {
+            if (currentTappaIndex > 0) {
+                loadTappa(currentTappaIndex - 1);
+            }
+        }
+
+
+        function nextTappa() {
+            if (currentTappaIndex < currentItinerario.tappe.length - 1) {
+                loadTappa(currentTappaIndex + 1);
+            }
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>
+
